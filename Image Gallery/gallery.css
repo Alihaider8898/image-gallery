@@ -1,0 +1,226 @@
+/* Page wrapper */
+.gallery-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Gallery section padding */
+.gallery-section {
+  padding: var(--space-4) var(--space-4);
+  flex: 1;
+}
+
+/* Result count bar */
+.gallery-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-3);
+}
+
+.gallery-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-lg);
+  font-weight: 300;
+  color: var(--ink-secondary);
+}
+
+.gallery-count strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gallery-sort {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+}
+
+/* Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+}
+
+/* Card */
+.gallery-card {
+  background: var(--white-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+
+  animation: cardIn 0.5s ease both;
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    border-color var(--ease);
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border);
+}
+
+.gallery-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+.gallery-card[data-hidden="true"] {
+  display: none;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card__thumb {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--ease-slow);
+}
+
+.gallery-card:hover .card__thumb img {
+  transform: scale(1.06);
+}
+
+/* Category badge on the image */
+.card__badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(244, 241, 235, 0.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.28em 0.7em;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  border: 1px solid rgba(213, 207, 195, 0.5);
+}
+
+/* Hover overlay with expand icon */
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 26, 22, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--ease);
+}
+
+.gallery-card:hover .card__overlay {
+  background: rgba(28, 26, 22, 0.30);
+}
+
+.card__expand-icon {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid rgba(250, 248, 244, 0.85);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white-card);
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity var(--ease), transform var(--ease);
+}
+
+.gallery-card:hover .card__expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card__expand-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Card body */
+.card__body {
+  padding: clamp(0.7rem, 2vw, 1rem) clamp(0.8rem, 2vw, 1.1rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card__info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-md);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.card__info p {
+  font-size: var(--fs-xs);
+  color: var(--ink-secondary);
+  margin-top: 0.25rem;
+  font-weight: 300;
+}
+
+/* Decorative index number — editorial touch */
+.card__num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  color: var(--border);
+  font-weight: 300;
+  flex-shrink: 0;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+/* Empty state */
+.empty-state {
+  display: none;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-5) var(--space-2);
+}
+
+.empty-state.visible { display: block; }
+
+.empty-state__icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  opacity: 0.35;
+}
+
+.empty-state p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-xl);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.empty-state span {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--fs-sm);
+  font-style: normal;
+  color: var(--ink-ghost);
+  margin-top: 0.5rem;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Lumière — the curators, the philosophy, and the photographers behind the collection." />
+  <title>About — Lumière Photography Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="about.css" />
+</head>
+
+<body class="about-page">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- HEADER CONTENT-->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <a href="index.html" aria-label="Lumière — back to gallery">
+        <h1 class="brand__wordmark">Lumi<em>è</em>re</h1>
+      </a>
+      <p class="brand__tagline">A curated collection of moments</p>
+    </div>
+    <div class="header-aside">
+      <div>Est. 2024</div>
+      <div>12 Photographs</div>
+    </div>
+  </header>
+
+  <!-- NAV CONTENT -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <span class="nav-label" aria-hidden="true">Pages</span>
+    <a href="index.html" class="nav-btn">Gallery</a>
+    <a href="about.html" class="nav-btn" aria-current="page">About</a>
+  </nav>
+
+  <!-- MAIN CONTENT  -->
+  <main id="main">
+
+    <!-- HERO CONTENT -->
+    <section class="about-hero" aria-labelledby="aboutHeading">
+      <div class="about-hero__inner">
+        <p class="about-hero__kicker">The Collection · Est. 2024</p>
+        <h2 class="about-hero__headline" id="aboutHeading">
+          Photography is the art of noticing<br />
+          <em>what others walk past.</em>
+        </h2>
+        <hr class="about-hero__rule" aria-hidden="true" />
+      </div>
+    </section>
+
+    <!-- STATS STRIP -->
+    <div class="about-stats-strip" role="list" aria-label="Collection statistics">
+      <div class="stats-strip__item" role="listitem">
+        <span class="stats-strip__num">12</span>
+        <span class="stats-strip__label">Photographs curated</span>
+      </div>
+      <div class="stats-strip__item" role="listitem">
+        <span class="stats-strip__num">12</span>
+        <span class="stats-strip__label">Contributing photographers</span>
+      </div>
+      <div class="stats-strip__item" role="listitem">
+        <span class="stats-strip__num">4</span>
+        <span class="stats-strip__label">Categories</span>
+      </div>
+      <div class="stats-strip__item" role="listitem">
+        <span class="stats-strip__num">11</span>
+        <span class="stats-strip__label">Countries represented</span>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <article class="about-editorial">
+
+        <p class="editorial__label" aria-hidden="true">The Philosophy</p>
+
+        <p class="editorial__intro">
+          Lumière was conceived as a direct response to the homogenisation of
+          online photography — where engagement metrics have replaced editorial
+          judgement as the measure of a great image.
+        </p>
+
+        <div class="editorial__body">
+          <p>
+            Social algorithms reward novelty over nuance. The result is a relentless
+            churn of over-processed sunsets, symmetrical doorways, and levitating
+            figures that could have been photographed anywhere, by anyone, on any
+            Tuesday afternoon. The individual voice — the thing that separates
+            a photographer from a camera operator — has been flattened.
+          </p>
+          <p>
+            Every image in this collection was selected by a panel of three editors
+            who have never met each other in person. They share no aesthetic
+            manifesto. What they agree on, intuitively, is when a photograph
+            resists easy consumption — when it rewards a second look in a way
+            the first look doesn't fully prepare you for.
+          </p>
+        </div>
+
+      
+        <div class="editorial__quote">
+          <blockquote>
+            The best photographs aren't taken — they're waited for.
+            The camera is just the last step in a very long act of attention.
+            <cite>— Sienna Calloway, Dorrigo 2024</cite>
+          </blockquote>
+        </div>
+
+        <p class="editorial__label" aria-hidden="true">The Working Method</p>
+
+        <div class="editorial__body">
+          <p>
+            The twelve photographers here span six continents and a decade of
+            collective practice. What unites them is not a visual style but a
+            working philosophy — they all describe their best images as things
+            that happened <em>to</em> them rather than things they engineered.
+          </p>
+          <p>
+            Categories — Architecture, Nature, Portrait, Street — are kept
+            deliberately loose. A portrait can be a building. A street photograph
+            can feel like a still life. The labels exist for navigation, not taxonomy.
+            What matters is that every image earns its place by being
+            irreducibly itself.
+          </p>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- ── CTA — centered ── -->
+    <section class="about-cta" aria-label="View the gallery">
+      <div class="about-cta__text">
+        <h3>Ready to explore the collection?</h3>
+        <p>Browse all 12 photographs across four categories.</p>
+      </div>
+      <div class="about-cta__actions">
+        <a href="index.html" class="btn-primary">
+          View Gallery
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <a href="index.html" class="btn-ghost">Browse Portraits</a>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

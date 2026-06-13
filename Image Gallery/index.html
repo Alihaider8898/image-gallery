@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière — A curated photography gallery spanning architecture, nature, portraiture, and street photography from around the world." />
+  <title>Lumière — Photography Gallery</title>
+
+  <!-- Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- CSS: tokens first, then layout primitives, then page-specific -->
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="gallery.css" />
+  <link rel="stylesheet" href="lightbox.css" />
+</head>
+
+<body class="gallery-page">
+
+  <!-- Keyboard users can jump straight to content -->
+  <a href="#gallery" class="skip-link">Skip to gallery</a>
+
+  <!-- HEADER  -->
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <h1 class="brand__wordmark">Lumi<em>è</em>re</h1>
+      <p class="brand__tagline">A curated collection of moments</p>
+    </div>
+    <div class="header-aside" aria-label="Gallery information">
+      <div><strong id="photoCount">12</strong> photographs</div>
+      <div>Est. 2024</div>
+    </div>
+  </header>
+
+  <!-- SITE NAV (page links) -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <a href="index.html"   class="nav-btn" aria-current="page">Gallery</a>
+    <a href="about.html" class="nav-btn">About</a>
+  </nav>
+
+  <!--  FILTER NAV -->
+  <nav class="site-nav" data-role="filters" aria-label="Filter by category">
+    <button class="nav-btn" data-filter="all"          aria-pressed="true">All</button>
+    <button class="nav-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+    <button class="nav-btn" data-filter="nature"       aria-pressed="false">Nature</button>
+    <button class="nav-btn" data-filter="portrait"     aria-pressed="false">Portrait</button>
+    <button class="nav-btn" data-filter="street"       aria-pressed="false">Street</button>
+  </nav>
+
+  <!-- MAIN GALLERY -->
+  <main id="gallery" class="gallery-section">
+
+    <!-- Screen-reader live region announces count changes after filtering -->
+    <div class="gallery-meta" aria-live="polite" aria-atomic="true">
+      <p class="gallery-count">
+        Showing <strong id="photoCount">12</strong> photographs
+      </p>
+      <span class="gallery-sort">Sorted by date &darr;</span>
+    </div>
+
+    <!-- Cards injected here by gallery.js -->
+    <div
+      class="gallery-grid"
+      id="galleryGrid"
+      role="list"
+      aria-label="Photography collection"
+    ></div>
+
+    <!-- Shown only when all cards are filtered out -->
+    <div class="empty-state" id="emptyState" role="status">
+      <div class="empty-state__icon" aria-hidden="true">◯</div>
+      <p>No photographs in this category yet.</p>
+      <span>Try selecting a different filter above.</span>
+    </div>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo viewer"
+    aria-hidden="true"
+  >
+    <!-- Clicking the backdrop closes the lightbox -->
+    <div class="lightbox__backdrop" id="lbBackdrop"></div>
+
+    <div class="lightbox__panel">
+
+      <!-- Close button -->
+      <button class="lb-close" aria-label="Close photo viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6"  x2="6"  y2="18"/>
+          <line x1="6"  y1="6"  x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Left: photo -->
+      <div class="lightbox__img-wrap">
+        <img id="lbImg" src="" alt="" class="lightbox__img" />
+      </div>
+
+      <!-- Right: information panel -->
+      <div class="lightbox__info">
+
+        <div class="lightbox__text">
+          <p class="lightbox__category" id="lbCategory"></p>
+          <h2 class="lightbox__title"   id="lbTitle"></h2>
+          <p class="lightbox__desc"     id="lbDesc"></p>
+        </div>
+
+        <!-- Definition list for EXIF-style metadata -->
+        <dl class="lightbox__meta">
+          <div class="meta-item">
+            <dt>Photographer</dt>
+            <dd id="lbPhotog"></dd>
+          </div>
+          <div class="meta-item">
+            <dt>Location</dt>
+            <dd id="lbLocation"></dd>
+          </div>
+          <div class="meta-item">
+            <dt>Camera</dt>
+            <dd id="lbCamera"></dd>
+          </div>
+          <div class="meta-item">
+            <dt>Year</dt>
+            <dd id="lbYear"></dd>
+          </div>
+        </dl>
+
+        <!-- Prev / Next navigation -->
+        <div class="lightbox__nav">
+          <button class="lb-btn" id="lbPrev" aria-label="Previous photograph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Prev
+          </button>
+          <button class="lb-btn" id="lbNext" aria-label="Next photograph">
+            Next
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <!-- aria-live so screen readers announce "2 / 12" on navigate -->
+          <span class="lb-counter" id="lbCounter" aria-live="polite"></span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="lightbox.js"></script>
+  <script src="gallery.js"></script>
+
+</body>
+</html>

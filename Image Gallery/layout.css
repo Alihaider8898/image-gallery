@@ -1,0 +1,112 @@
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: var(--space-2);
+  z-index: 999;
+  padding: 0.5em 1em;
+  background: var(--accent);
+  color: var(--white-card);
+  font-size: var(--fs-sm);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  transition: top var(--ease);
+}
+.skip-link:focus { top: 0; }
+
+/* Site header */
+.site-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.brand__wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: var(--fs-display);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.brand__wordmark em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.brand__tagline {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  font-weight: 400;
+}
+
+.header-aside {
+  text-align: right;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  line-height: 1.8;
+}
+
+/* Site nav */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.35rem, 1.5vw, 0.65rem);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  margin-right: 0.4rem;
+  white-space: nowrap;
+}
+
+/* Generic pill button — used for nav links and filter buttons */
+.nav-btn {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45em 1.1em;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-secondary);
+  transition:
+    background var(--ease),
+    color var(--ease),
+    border-color var(--ease),
+    transform var(--ease);
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  background: var(--accent-pale);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-btn:active { transform: scale(0.96); }
+.nav-btn[aria-current="page"],
+.nav-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white-card);
+}
+
